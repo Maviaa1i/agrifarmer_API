@@ -18,7 +18,7 @@ Wheat crops in Pakistan are affected by several fungal diseases that reduce yiel
 ## Dataset
 
 - **Source:** [Disease Dataset of Wheat – Original, Augmented, and Balanced for Deep Learning](https://data.mendeley.com/datasets/5gc7hwydwg/1) (Mendeley Data)
-- **Classes (5):** Healthy Leaf, Black Point, Fusarium Foot Rot, Leaf Blight, Wheat Blast
+- **Classes (6):** Black Point, Fusarium Foot Rot, Healthy Leaf, Leaf Blight, Not Wheat, Wheat Blast
 - **Split used:** Pre-divided by the dataset authors
   - Train: 3,500 images (700 per class)
   - Validation: 1,000 images (200 per class)
@@ -33,7 +33,7 @@ Wheat crops in Pakistan are affected by several fungal diseases that reduce yiel
 - **Approach:**
   1. Loaded ResNet18 with pretrained ImageNet weights
   2. Froze all convolutional layers (feature extractor)
-  3. Replaced the final fully-connected layer to output 5 classes
+  3. Replaced the final fully-connected layer to output 6 classes
   4. Trained only the new classification head for 10 epochs
   5. Evaluated on a held-out, unseen test set
 
@@ -75,8 +75,8 @@ The close gap between training and test accuracy indicates the model generalizes
 wheat-disease-api/
 │
 ├── models/
-│   ├── wheat_classifier_resnet18.pth   # Trained model weights
-│   └── class_names.json                 # Class label mapping
+│   ├── wheat_classifier_resnet18_v3.pth   # Trained model weights
+│   └── class_names_v3.json                # Class label mapping
 │
 ├── app/
 │   ├── __init__.py
@@ -108,7 +108,7 @@ The API will be available at `http://127.0.0.1:8000`, with interactive documenta
 
 ## Railway Deployment
 
-Deploy from the repository root so Railway uses the root `Procfile`, `requirements.txt`, `app/`, and `models/`. Set a strong `SECRET_KEY` in Railway's Variables and attach a PostgreSQL service so `DATABASE_URL` is provided. The Procfile starts Uvicorn on Railway's assigned port. The model weights and `models/class_names.json` must remain in the deployed repository.
+Deploy from the repository root so Railway uses the root `Procfile`, `requirements.txt`, `app/`, and `models/`. Set a strong `SECRET_KEY` in Railway's Variables and attach a PostgreSQL service so `DATABASE_URL` is provided. The Procfile starts Uvicorn on Railway's assigned port. The model weights and `models/class_names_v3.json` must remain in the deployed repository.
 
 ## API Endpoints
 

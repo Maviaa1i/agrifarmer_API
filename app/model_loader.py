@@ -6,8 +6,8 @@ import json
 import os
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MODEL_PATH = os.path.join(BASE_DIR, "models", "wheat_classifier_resnet18.pth")
-CLASSES_PATH = os.path.join(BASE_DIR, "models", "class_names.json")
+MODEL_PATH = os.path.join(BASE_DIR, "models", "wheat_classifier_resnet18_v3.pth")
+CLASSES_PATH = os.path.join(BASE_DIR, "models", "class_names_v3.json")
 
 device = torch.device("cpu")   # local machine pe CPU hi use hoga
 

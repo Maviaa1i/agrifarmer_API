@@ -17,11 +17,16 @@ from app.model_loader import predict_image
 from app.models import User
 from app.schemas import Token, UserCreate, UserOut
 from app.suggestions import get_suggestion
+from app.satellite.satellite_routes import router as satellite_router
+
 
 # Tables automatically ban jayengi (pehli baar chalne par)
 Base.metadata.create_all(bind=engine)
 
+
 app = FastAPI(title="Wheat Disease Detection API")
+app.include_router(satellite_router)
+
 
 app.add_middleware(
     CORSMiddleware,

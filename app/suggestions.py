@@ -1,4 +1,10 @@
 DISEASE_INFO = {
+    "NotWheat": {
+        "disease_name": "Not a wheat leaf",
+        "severity": "Not applicable",
+        "description": "The uploaded image was classified as something other than a wheat leaf.",
+        "recommendation": "Upload a clear photo of a wheat leaf for disease detection."
+    },
     "HealthyLeaf": {
         "disease_name": "Healthy",
         "severity": "None",
